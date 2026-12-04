@@ -62,8 +62,8 @@ from Crypto.Util.Padding import pad, unpad
 import httpx
 from protobuf_decoder.protobuf_decoder import Parser
 
-import MSNFF_pb2
-import MSNTeam_pb2
+import JXEFF_pb2
+import JXETeam_pb2
 import thunderFF_pb2
 import StartMatch_pb2
 import reqClan_pb2
@@ -72,9 +72,9 @@ from message_ids import MESSAGE_ID_TO_NAME
 from guest_generator import AccountGenerator, build_login_and_data_payloads
 
 # ==================== CONFIGURATION ====================
-CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
+CURRENT_DIR = os.path.dirname(os.path.abspath(globals().get('__file__', sys.argv[0]) if globals().get('__file__') else sys.argv[0]))
 WEB_HOST = "0.0.0.0"
-WEB_PORT = int(os.environ.get("PORT", 20000))
+WEB_PORT = int(os.environ.get("PORT", 8080))
 
 ACCOUNTS_FILE = os.path.join(CURRENT_DIR, "accounts.json")
 TOKEN_CACHE_FILE = os.path.join(CURRENT_DIR, "token_cache.json")
